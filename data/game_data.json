@@ -1,0 +1,72 @@
+[
+    {
+        "title": "Starship Crafter",
+        "disclosed": true,
+        "disclosure_text": "During development, we used generative AI image tools to produce base images for some of our 2D art assets. Our artist then worked on them to create the final assets in the game and on the store page. Some voice lines in the game are generated with AI voice tools.",
+        "date_checked": "2026-11-27",
+        "url": "https://store.steampowered.com/app/2431590/Starship_Crafter/"
+    },
+    {
+        "title": "Our Life: Now & Forever",
+        "disclosed": false,
+        "date_checked": "2026-11-27",
+        "url": "https://store.steampowered.com/app/1622130/Our_Life_Now_Forever/"
+    },
+    {
+        "title": "Chronocracy",
+        "disclosed": false,
+        "date_checked": "2026-11-26",
+        "url": "https://store.steampowered.com/app/3309160/Chronocracy/"
+    },
+    {
+        "title": "Iron Dawn",
+        "disclosed": false,
+        "date_checked": "2026-11-26",
+        "url": "https://store.steampowered.com/app/2765070/Iron_Dawn/"
+    },
+    {
+        "title": "Mirklurk: Every Step Matters",
+        "disclosed": false,
+        "date_checked": "2026-11-25",
+        "url": "https://store.steampowered.com/app/3972980/Mirklurk_Every_Step_Matters/"
+    },
+    {
+        "title": "A Sector Darkly",
+        "disclosed": true,
+        "disclosure_text": "Generative AI was used to create icons, textures and sprites for surface environments. These assets were curated by the artist and prepared for use in the final game. No AI is used at runtime.",
+        "date_checked": "2026-11-25",
+        "url": "https://store.steampowered.com/app/4941160/A_Sector_Darkly/"
+    },
+    {
+        "title": "Space Defender: Frontier Squadron",
+        "disclosed": true,
+        "disclosure_text": "Space Defender is the work of a solo developer. Generative AI was used for the voices, the character portraits, some illustrations and the translations, all reviewed and edited by me; several languages are also proofread by native speakers.",
+        "date_checked": "2026-11-25",
+        "url": "https://store.steampowered.com/app/1731170/Space_Defender_Frontier_Squadron/"
+    },
+    {
+        "title": "Food Devils",
+        "disclosed": false,
+        "date_checked": "2026-11-24",
+        "url": "https://store.steampowered.com/app/2861730/Food_Devils/"
+    },
+    {
+        "title": "Light of Atlantis",
+        "disclosed": false,
+        "date_checked": "2026-11-24",
+        "url": "https://store.steampowered.com/app/2387740/Light_of_Atlantis/",
+        "extra_info": "The Steam disclosure was not made, but inside the game description, the developers included the following text: \"NO AI WAS USED IN THE PRODUCTION OF THIS GAME. EVERYTHING YOU EXPERIENCE HERE IS HANDCRAFTED BY HUMANS.\""
+    },
+    {
+        "title": "Jaden Industries: Cozy Automation Puzzler",
+        "disclosed": false,
+        "date_checked": "2026-11-23",
+        "url": "https://store.steampowered.com/app/3656500/Jaden_Industries_Cozy_Automation_Puzzler/"
+    },
+    {
+        "title": "Örnöga: Idle & Loot",
+        "disclosed": false,
+        "date_checked": "2026-11-23",
+        "url": "https://store.steampowered.com/app/3536530/%C3%96rn%C3%B6ga_Idle_Loot/"
+    }
+]

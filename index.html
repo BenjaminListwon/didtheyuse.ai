@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Did They Use AI?</title>
+
+
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=ibm-plex-sans:300,400,400i,700" rel="stylesheet" />
+</head>
+<body>
+    <div class="wrapper">
+        <header>
+            <h1>Did They Use <span>AI</span>?</h1>
+        </header>
+        
+        <main>
+            <table class="stats" id="game_stats_table"><tbody><tr>
+                <!-- <td>Overall Stats</td> -->
+                <td>Games Checked: <span id="games_checked">0</span></td>
+                <td>Games Disclosing AI: <span id="games_using_ai">0</span></td>
+            </tr></tbody></table>
+
+            <table class="games searchable sortable asc sticky" id="game_data_table">
+                <thead>
+                    <tr>
+                        <th>Game Title</th>
+                        <th>AI Disclosed?</th>
+                        <th aria-sort="descending">Date Checked</th>
+                        <th class="no-sort">&nbsp;</th>
+                        <th class="no-sort">&nbsp;</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </main>
+        
+        <footer>
+            <p>This site was (hastily) made by <a href="https://blacksky.community/profile/did:plc:encd5o6kebdu3ot32nn2jljp">Ben</a> in 2026.</p>
+        </footer>
+
+    </div>
+
+
+    <div id="modal" class="modal" role="dialog" aria-modal="true">
+        <div class="modal-content">
+            <header>
+                <h2 id="modalTitle"></h2>
+                <p><a id="modalSteamLink" href="" rel="nofollow" target="_blank">Steam Page</a></p>
+            </header>
+
+            <div>
+                <h4>Checked On</h4>
+                <p id="modalChecked"></p>
+            </div>
+
+            <div>
+                <h4>AI Discolsed?</h4>
+                <p id="modalAI"></p>
+            </div>
+
+            <div>
+                <h4>Disclosure</h4>
+                <p id="modalDisclosure"></p>
+            </div>
+
+            <div>
+                <h4>More Info</h4>
+                <p id="modalInfo"></p>
+            </div>
+
+            <button id="closeModal" aria-label="Close">Close</button>
+        </div>
+    </div>
+
+
+    
+    <script>
+        let game_count = 0;
+        let ai_count = 0;
+
+        fetch("./data/game_data.json")
+        .then(response => {
+            if (!response.ok) throw new Error("Could not load JSON");
+            return response.json();
+        })
+        .then(rows => {
+            const _tbody = document.querySelector("#game_data_table tbody");
+            const _tr = document.createElement("tr");
+            const _td = document.createElement("td");
+
+            rows.forEach(item => {
+                game_count += 1;
+                ai_count = item.disclosed ? ai_count + 1 : ai_count;
+
+                const tr = _tr.cloneNode(false);
+
+                const td_title = _td.cloneNode(false);
+                td_title.textContent = item.title ? item.title : "Title Missing";
+                tr.appendChild(td_title);
+
+                const td_disclosed = _td.cloneNode(false);
+                td_disclosed.textContent = item.disclosed ? "Yes" : "No";
+                td_disclosed.classList.add(item.disclosed ? "ai_true" : "ai_false");
+                tr.appendChild(td_disclosed);
+
+                const td_date_checked = _td.cloneNode(false);
+                td_date_checked.textContent = item.date_checked;
+                tr.appendChild(td_date_checked);
+                
+                const td_modal = _td.cloneNode(false);
+                const td_modal_link = document.createElement("a");
+                td_modal_link.href = "#";
+                td_modal_link.textContent = "More Info";
+                td_modal_link.addEventListener("click", (event) => { showModal(item.title);  event.cancelBubble; });
+                td_modal.appendChild(td_modal_link);
+                tr.appendChild(td_modal);
+
+
+                const td_steam_link = _td.cloneNode(false);
+                if (item.url && item.url != "") {
+                    const td_steam_link_anchor = document.createElement("a");
+                    td_steam_link_anchor.href = item.url;
+                    td_steam_link_anchor.rel = "nofollow";
+                    td_steam_link_anchor.textContent = "Steam Page";
+                    td_steam_link_anchor.target = "_blank";
+                    td_steam_link.appendChild(td_steam_link_anchor);
+                } else {
+                    td_steam_link.textContent = "Unavailable"
+                }
+                tr.appendChild(td_steam_link);
+                
+                _tbody.appendChild(tr);
+            });
+        
+            const _stats_table = document.querySelector("#game_stats_table");
+            const _game_count = document.querySelector("#games_checked");
+            _game_count.textContent = game_count;
+            const _ai_count = document.querySelector("#games_using_ai");
+            _ai_count.textContent = ai_count;
+        })
+        .catch(error => console.error(error));
+        
+
+
+        function showModal(title) {
+            let game_data = null;
+
+            fetch("./data/game_data.json")
+                .then(response => {
+                    if (!response.ok) throw new Error("Could not load JSON");
+                    return response.json();
+                })
+                .then(rows => {
+                    console.log(rows);
+                    game_data = rows.find(item => item.title === title);
+
+                    if (game_data == null) {
+                        console.error("Couldn't load game data");
+                        return;
+                    }
+
+                    document.getElementById('modalTitle').textContent = game_data.title ? game_data.title : "UNKNOWN";
+                    document.getElementById('modalChecked').textContent = game_data.date_checked ? game_data.date_checked : "UNKNOWN";
+                    document.getElementById('modalAI').textContent = game_data.disclosed ? "YES" : "NO";
+                    document.getElementById('modalDisclosure').textContent = game_data.disclosure_text ? game_data.disclosure_text : "None available";
+                    document.getElementById('modalInfo').textContent = game_data.extra_info ? game_data.extra_info : "None available";
+                    document.getElementById('modalSteamLink').href = game_data.url ? game_data.url : "#";
+                    document.getElementById('modal').classList.add('open');
+                });
+
+            
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('open');
+        }
+
+        document.getElementById('closeModal').addEventListener('click', closeModal);
+
+    </script>
+    
+    
+    
+    
+    <script src="/assets/js/searchable.min.js"></script>
+    <script src="/assets/js/sortable.min.js"></script>
+    <link href="/assets/css/main.css" rel="stylesheet" />
+    <link href="/assets/css/searchable.css" rel="stylesheet" />
+    <link href="/assets/css/sortable.css" rel="stylesheet" />
+    
+
+    
+</body>
+
+
+
+
+</html>
